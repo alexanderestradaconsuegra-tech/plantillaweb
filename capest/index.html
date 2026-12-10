@@ -131,8 +131,10 @@ html.lenis,html.lenis body{height:auto}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff}
-.hero__bg{position:relative;aspect-ratio:16/10;margin:0}
-.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:75% center;display:block}
+.hero__bg{position:relative;aspect-ratio:1/1;margin:0;overflow:hidden}
+.hero__bg img,.hero__video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero__video{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.hero__video.on{opacity:1}
 .hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,59,90,0) 40%,var(--navy) 100%)}
 .hero__grid{position:relative;z-index:2;display:grid;gap:22px;padding-bottom:96px;margin-top:-40px}
 .hero__copy{display:grid;gap:22px;align-content:center}
@@ -417,9 +419,9 @@ dialog .btn{margin-top:18px}
   body{font-size:18px}
   .hero{min-height:640px;display:flex;align-items:center}
   .hero__bg{position:absolute;inset:0;aspect-ratio:auto}
-  .hero__bg img{object-position:right center}
-  .hero__bg::after{background:linear-gradient(90deg,var(--navy) 0%,rgba(7,59,90,.94) 34%,rgba(7,59,90,.6) 52%,rgba(7,59,90,0) 72%)}
-  .hero__grid{margin-top:0;padding-top:72px;padding-bottom:120px;grid-template-columns:minmax(0,640px)}
+  .hero__bg img,.hero__video{object-position:62% 12%}
+  .hero__bg::after{background:linear-gradient(90deg,var(--navy) 0%,rgba(7,59,90,.9) 28%,rgba(7,59,90,.4) 44%,rgba(7,59,90,0) 56%)}
+  .hero__grid{margin-top:0;padding-top:72px;padding-bottom:120px;grid-template-columns:minmax(0,560px)}
   .split{grid-template-columns:1fr 1fr}
   .big{padding:calc(75% - 60px) 40px 44px}
   .grid.c3{grid-template-columns:repeat(3,1fr)}
@@ -521,10 +523,13 @@ dialog .btn{margin-top:18px}
 <main id="contenido">
 <!-- ===== HERO ===== -->
 <section class="hero" id="inicio" data-8b-section="hero" aria-labelledby="hero-title">
-  <picture class="hero__bg">
-    <source media="(min-width:900px)" srcset="assets/hero.webp" type="image/webp">
-    <img src="assets/hero-m.webp" width="900" height="900" alt="Técnico de CAPEST con uniforme azul marino aplicando un tratamiento en el jardín de una vivienda moderna" fetchpriority="high">
-  </picture>
+  <div class="hero__bg">
+    <picture>
+      <source media="(min-width:900px)" srcset="assets/hero-poster.webp" type="image/webp">
+      <img src="assets/hero-poster-m.webp" width="720" height="720" alt="Técnico de CAPEST aplicando un tratamiento de nebulización en el jardín de una vivienda moderna" fetchpriority="high">
+    </picture>
+    <video class="hero__video" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
+  </div>
   <div class="wrap hero__grid">
     <div class="hero__copy reveal">
       <span class="eyebrow">Control de plagas y sanitización en Chile</span>
@@ -963,7 +968,7 @@ var CAPEST_CONFIG = {
   faqConfirmed: false,     // true habilita FAQPage JSON-LD con las respuestas confirmadas
   /* Reservas de visitas. enabled:false vuelve al formulario simple por WhatsApp (versión anterior).
      apiUrl: base de los webhooks de n8n, ej. "https://n8n-n8n.fa2cjf.easypanel.host/webhook". Vacío = modo demostración (no guarda nada). */
-  reservas: { enabled: true, demo: true, apiUrl: "", slug: "capest" },
+  reservas: { enabled: false, demo: false, apiUrl: "", slug: "capest" },
   webhookUrl: "",          // endpoint n8n / CRM que recibe el JSON del formulario
   uploadEnabled: false,    // true solo si el backend acepta fotografías
   turnstileSiteKey: "",    // opcional: captcha anti-spam
@@ -1234,6 +1239,20 @@ var CAPEST_CONFIG = {
   $('bk-form').addEventListener('submit',function(e){ e.preventDefault(); });
 })();
 </script>
+<script>
+/* Video del hero: la foto (poster) carga primero y el video aparece encima. Sin video con movimiento reducido o ahorro de datos. */
+(function(){
+  var v=document.querySelector('.hero__video'); if(!v) return;
+  var c=navigator.connection||{};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData) return;
+  v.src='assets/hero'+(matchMedia('(min-width:900px)').matches?'':'-m')+'.mp4';
+  v.addEventListener('playing',function(){ v.classList.add('on'); },{once:true});
+  var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var q=v.play(); if(q&&q.catch) q.catch(function(){}); } else v.pause(); }); },{threshold:.05}).observe(v);
+  }
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
@@ -1251,7 +1270,7 @@ var CAPEST_CONFIG = {
   }
   /* Hero: la foto se acerca y el texto sube al salir */
   var hero={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
-  gsap.to('.hero__bg img',{scale:1.14,yPercent:6,ease:'none',scrollTrigger:hero});
+  gsap.to('.hero__bg img,.hero__video',{scale:1.08,yPercent:4,ease:'none',scrollTrigger:hero});
   gsap.to('.hero__grid',{yPercent:-10,ease:'none',scrollTrigger:hero});
   /* Fotos de las tarjetas Hogares y Empresas */
   gsap.utils.toArray('.big__bg').forEach(function(img){
