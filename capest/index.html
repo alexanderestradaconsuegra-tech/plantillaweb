@@ -28,6 +28,7 @@
 <meta property="og:image:alt" content="Técnico de CAPEST aplicando un tratamiento de control de plagas en el jardín de una vivienda">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero-poster.webp" media="(min-width:900px)" fetchpriority="high">
@@ -192,19 +193,42 @@ html.lenis,html.lenis body{height:auto}
 .pests-note{margin-top:28px;font-size:.92rem;color:var(--muted)}
 
 /* Hogares / Empresas */
-.split{display:grid;gap:20px}
-.big{--tone:#053A26;border-radius:var(--r-lg);padding:calc(75% - 70px) 26px 32px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;color:#fff;isolation:isolate;background:var(--tone)}
-.big--biz{--tone:#06324D}
-.big__bg{position:absolute;inset:0 0 auto 0;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;z-index:-2}
-.big::after{content:"";position:absolute;inset:0 0 auto 0;aspect-ratio:4/3.4;z-index:-1;background:linear-gradient(180deg,transparent 0%,transparent 36%,var(--tone) 90%)}
-.big__bg{transform-origin:50% 0}
-.big h3{font-size:1.6rem;color:#fff}
-.big p{color:#E3EEF4}
-.big ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.big li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
-.big li .i{width:1.3em;height:1.3em;color:var(--lime);margin-top:3px}
-.big .hand{color:var(--lime)}
-.big .btn{align-self:flex-start;margin-top:auto}
+.sol-tabs{display:none}
+.js .sol-tabs{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:6px;margin-bottom:26px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.sol-ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:999px;background:var(--navy);transition:transform .38s cubic-bezier(.4,0,.2,1)}
+.sol-tabs[data-active="empresas"] .sol-ind{transform:translateX(100%)}
+.sol-tab{position:relative;z-index:1;min-height:50px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:none;color:var(--navy);font:700 1rem/1 var(--font-title);cursor:pointer;transition:color .3s}
+.sol-tab .i{width:1.3em;height:1.3em}
+.sol-tab[aria-selected="true"]{color:#fff}
+.sol-panel{display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:24px}
+.js .sol-panel{margin-bottom:0}
+.js .sol-panel[hidden]{display:none}
+.sol-panel.in-anim{animation:solIn .45s ease both}
+@keyframes solIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sol-photo{position:relative;margin:0;min-height:300px;aspect-ratio:4/3;background:var(--navy)}
+.sol-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sol-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,59,90,.5))}
+.sol-chip{position:absolute;z-index:1;left:14px;right:14px;max-width:max-content;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(7,59,90,.78);border:1px solid rgba(255,255,255,.3);color:#fff;font:700 .88rem/1.25 var(--font-title)}
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){.sol-chip{background:rgba(7,59,90,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+.sol-chip .i{width:1.25em;height:1.25em;color:var(--lime)}
+.sol-chip--b{bottom:14px}
+.sol-body{min-width:0;display:grid;gap:16px;align-content:center;padding:26px 22px 30px}
+.sol-body .eyebrow{margin-bottom:0}
+.sol-body h3{font-size:clamp(1.6rem,4.4vw,2.1rem)}
+.sol-body p{color:var(--muted)}
+.sol-grid{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.sol-grid li{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--mist);font-weight:600;font-size:.96rem;color:var(--navy);line-height:1.3}
+.sol-ic{width:38px;height:38px;border-radius:12px;background:#fff;color:var(--green-d);display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+.sol-ic .i{width:22px;height:22px}
+.sol-cta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:6px}
+@media (min-width:520px){.sol-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){
+  .sol-panel{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+  .sol-photo{aspect-ratio:auto;min-height:560px}
+  .sol-body{padding:44px 44px 44px 40px;gap:18px}
+  .sol-chip--b{left:20px;bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){.sol-ind{transition:none}.sol-panel.in-anim{animation:none}}
 
 /* Servicios */
 .svc{gap:10px}
@@ -423,7 +447,6 @@ dialog .btn{margin-top:18px}
   .hero__bg::after{background:linear-gradient(90deg,var(--navy) 0%,rgba(7,59,90,.9) 28%,rgba(7,59,90,.4) 44%,rgba(7,59,90,0) 56%)}
   .hero__grid{margin-top:0;padding-top:72px;padding-bottom:120px;grid-template-columns:minmax(0,560px)}
   .split{grid-template-columns:1fr 1fr}
-  .big{padding:calc(75% - 60px) 40px 44px}
   .grid.c3{grid-template-columns:repeat(3,1fr)}
   .grid.c4{grid-template-columns:repeat(4,1fr)}
   .why{grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
@@ -474,6 +497,11 @@ dialog .btn{margin-top:18px}
     <symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 13v11l8 5"/></symbol>
     <symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 13 18 14 18-14"/></symbol>
     <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44C14 32 10 26 10 19 10 11 16 5 24 5s14 6 14 14c0 7-4 13-14 25Z"/><circle cx="24" cy="19" r="5"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 48 48"><path d="M4 20 24 8l20 12v22H4Z"/><path d="M14 42V28h20v14M14 35h20"/></symbol>
+    <symbol id="i-store" viewBox="0 0 48 48"><path d="M6 18 9 8h30l3 10c0 4-3 6-6 6s-6-2-6-6c0 4-3 6-6 6s-6-2-6-6c0 4-3 6-6 6s-6-2-6-6Z"/><path d="M8 25v17h32V25M20 42V32h8v10"/></symbol>
+    <symbol id="i-fork" viewBox="0 0 48 48"><path d="M13 6v13c0 3 2 5 4 5v18M9 6v12M17 6v12M34 6c-4 3-6 8-6 14 0 3 2 5 6 5v17"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 48 48"><path d="M6 42V22l12 8V22l12 8V12h8v30Z"/><path d="M12 42v-6M24 42v-6"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="4"/><path d="M17 14v-4h14v4M6 26h36"/></symbol>
     <symbol id="i-menu" viewBox="0 0 48 48"><path d="M8 14h32M8 24h32M8 34h32"/></symbol>
     <symbol id="i-close" viewBox="0 0 48 48"><path d="m12 12 24 24M36 12 12 36"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
@@ -599,38 +627,59 @@ dialog .btn{margin-top:18px}
       <span class="eyebrow">Soluciones</span>
       <h2 id="soluciones-title">Control profesional para hogares y empresas</h2>
     </div>
-    <div class="split">
-      <article class="big big--home reveal" id="hogares">
-        <img class="big__bg" src="assets/hogares.webp" width="1000" height="750" loading="lazy" alt="Técnico de CAPEST aplicando un tratamiento en el jardín de una vivienda moderna">
-        <span class="ic-circle"><svg class="i"><use href="#i-homeshield"/></svg></span>
+    <div class="sol-tabs" id="sol-tabs" role="tablist" aria-label="Tipo de cliente" data-active="hogares">
+      <span class="sol-ind" aria-hidden="true"></span>
+      <button class="sol-tab" role="tab" id="tab-hogares" aria-controls="hogares" aria-selected="true" type="button"><svg class="i"><use href="#i-homeshield"/></svg>Hogares</button>
+      <button class="sol-tab" role="tab" id="tab-empresas" aria-controls="empresas" aria-selected="false" tabindex="-1" type="button"><svg class="i"><use href="#i-building"/></svg>Empresas</button>
+    </div>
+
+    <article class="sol-panel" id="hogares" role="tabpanel" aria-labelledby="tab-hogares">
+      <figure class="sol-photo">
+        <img src="assets/hogares.webp" width="1400" height="1050" loading="lazy" alt="Técnico de CAPEST mostrando una tablet a una dueña de casa en la entrada de una vivienda moderna, con la cordillera al fondo" style="object-position:40% 50%">
+        <span class="sol-chip sol-chip--b"><svg class="i"><use href="#i-cal"/></svg>Seguimiento programado</span>
+      </figure>
+      <div class="sol-body">
+        <span class="eyebrow">Hogares</span>
         <h3>Protección para tu hogar</h3>
         <p>Tratamientos diseñados para proteger a tu familia, tus mascotas y cada espacio de tu vivienda.</p>
-        <ul>
-          <li><svg class="i"><use href="#i-check"/></svg>Casas y departamentos</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Jardines y exteriores</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Control preventivo</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Tratamientos contra infestaciones</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Seguimiento programado</li>
+        <ul class="sol-grid">
+          <li><span class="sol-ic"><svg class="i"><use href="#i-homeshield"/></svg></span>Casas y departamentos</li>
+          <li><span class="sol-ic"><svg class="i"><use href="#i-leaf"/></svg></span>Jardines y exteriores</li>
+          <li><span class="sol-ic"><svg class="i"><use href="#i-shield"/></svg></span>Control preventivo</li>
+          <li><span class="sol-ic"><svg class="i"><use href="#i-spray"/></svg></span>Tratamientos contra infestaciones</li>
+          <li><span class="sol-ic"><svg class="i"><use href="#i-cal"/></svg></span>Seguimiento programado</li>
         </ul>
         <span class="hand">Tu tranquilidad es nuestra prioridad</span>
-        <a class="btn btn-lime" data-wa data-wa-msg="Hola, necesito información sobre un servicio de control de plagas para mi hogar." href="https://wa.me/56968317150" target="_blank" rel="noopener">Solicitar servicio para mi hogar</a>
-      </article>
-      <article class="big big--biz reveal" id="empresas">
-        <img class="big__bg" src="assets/empresas.webp" width="1000" height="750" loading="lazy" alt="Técnico de CAPEST aplicando un tratamiento de control de plagas en una oficina moderna">
-        <span class="ic-circle" style="background:var(--lime);color:var(--navy)"><svg class="i"><use href="#i-building"/></svg></span>
+        <div class="sol-cta">
+          <a class="btn btn-green" data-wa data-wa-msg="Hola, necesito información sobre un servicio de control de plagas para mi hogar." href="https://wa.me/56968317150" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Solicitar servicio para mi hogar</a>
+          <a class="link-arrow" href="#planes">Ver planes <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="sol-panel" id="empresas" role="tabpanel" aria-labelledby="tab-empresas">
+      <figure class="sol-photo">
+        <img src="assets/empresas.webp" width="1400" height="1050" loading="lazy" alt="Técnico de CAPEST revisando una tablet junto a un supervisor en una bodega moderna y ordenada" style="object-position:80% 50%">
+        <span class="sol-chip sol-chip--b"><svg class="i"><use href="#i-shield"/></svg>Empresa autorizada por la SEREMI de Salud</span>
+      </figure>
+      <div class="sol-body">
+        <span class="eyebrow">Empresas</span>
         <h3>Control profesional para empresas</h3>
         <p>Planes de control y seguimiento para mantener instalaciones seguras, higiénicas y operativas. Protege a tu hogar y a tus trabajadores.</p>
-        <ul>
-          <li><svg class="i"><use href="#i-check"/></svg>Oficinas</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Restaurantes</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Bodegas</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Locales comerciales</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Comunidades y edificios</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Instalaciones productivas</li>
+        <ul class="sol-grid">
+          <li><span class="sol-ic"><svg class="i"><use href="#i-briefcase"/></svg></span>Oficinas</li>
+          <li><span class="sol-ic"><svg class="i"><use href="#i-fork"/></svg></span>Restaurantes</li>
+          <li><span class="sol-ic"><svg class="i"><use href="#i-warehouse"/></svg></span>Bodegas</li>
+          <li><span class="sol-ic"><svg class="i"><use href="#i-store"/></svg></span>Locales comerciales</li>
+          <li><span class="sol-ic"><svg class="i"><use href="#i-building"/></svg></span>Comunidades y edificios</li>
+          <li><span class="sol-ic"><svg class="i"><use href="#i-factory"/></svg></span>Instalaciones productivas</li>
         </ul>
-        <a class="btn btn-lime" data-wa data-wa-msg="Hola, necesito cotizar un plan de control de plagas para mi empresa." href="https://wa.me/56968317150" target="_blank" rel="noopener">Cotizar plan para empresa</a>
-      </article>
-    </div>
+        <div class="sol-cta">
+          <a class="btn btn-green" data-wa data-wa-msg="Hola, necesito cotizar un plan de control de plagas para mi empresa." href="https://wa.me/56968317150" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Cotizar plan para empresa</a>
+          <a class="link-arrow" href="#planes">Ver planes <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1240,6 +1289,38 @@ var CAPEST_CONFIG = {
 })();
 </script>
 <script>
+/* Hogares / Empresas: pestañas accesibles. Sin JavaScript se ven los dos paneles apilados. */
+(function(){
+  var d=document, tabs=[].slice.call(d.querySelectorAll('.sol-tab')), bar=d.getElementById('sol-tabs');
+  if(!tabs.length||!bar) return;
+  var panels={hogares:d.getElementById('hogares'),empresas:d.getElementById('empresas')};
+  function select(name,focus,animate){
+    if(!panels[name]) return;
+    tabs.forEach(function(t){ var on=t.id==='tab-'+name; t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1; if(on&&focus) t.focus(); });
+    bar.setAttribute('data-active',name);
+    Object.keys(panels).forEach(function(k){ var p=panels[k]; p.hidden=(k!==name); p.classList.remove('in-anim'); if(k===name&&animate){ void p.offsetWidth; p.classList.add('in-anim'); } });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ select(t.id.replace('tab-',''),false,true); });
+    t.addEventListener('keydown',function(e){
+      var n=null; if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(i+1)%tabs.length; else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(i+tabs.length-1)%tabs.length; else if(e.key==='Home') n=0; else if(e.key==='End') n=tabs.length-1;
+      if(n!==null){ e.preventDefault(); select(tabs[n].id.replace('tab-',''),true,true); }
+    });
+  });
+  function go(name){
+    select(name,false,true);
+    var y=bar.getBoundingClientRect().top+window.pageYOffset-96;
+    if(window.lenis&&window.lenis.scrollTo) window.lenis.scrollTo(y); else window.scrollTo({top:y,behavior:'smooth'});
+  }
+  d.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#hogares"],a[href="#empresas"]'); if(!a) return;
+    e.preventDefault(); e.stopPropagation(); go(a.getAttribute('href').slice(1));
+  },true);
+  select('hogares',false,false);
+  if(location.hash==='#empresas'||location.hash==='#hogares') select(location.hash.slice(1),false,false);
+})();
+</script>
+<script>
 /* Video del hero: la foto (poster) carga primero y el video aparece encima. Sin video con movimiento reducido o ahorro de datos. */
 (function(){
   var v=document.querySelector('.hero__video'); if(!v) return;
@@ -1272,10 +1353,6 @@ var CAPEST_CONFIG = {
   var hero={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
   gsap.to('.hero__bg img,.hero__video',{scale:1.08,yPercent:4,ease:'none',scrollTrigger:hero});
   gsap.to('.hero__grid',{yPercent:-10,ease:'none',scrollTrigger:hero});
-  /* Fotos de las tarjetas Hogares y Empresas */
-  gsap.utils.toArray('.big__bg').forEach(function(img){
-    gsap.fromTo(img,{scale:1},{scale:1.12,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
-  });
   /* Plagas: en escritorio las tarjetas avanzan en horizontal mientras la sección queda fija */
   gsap.matchMedia().add('(min-width: 900px) and (min-height: 700px)',function(){
     var sec=d.getElementById('plagas'), runway=sec.querySelector('.pests__runway'), stage=sec.querySelector('.pests__stage'), track=sec.querySelector('.pests__track'), bar=sec.querySelector('.pests__bar i'), D=0;
