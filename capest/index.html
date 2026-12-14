@@ -581,8 +581,6 @@ html.lenis,html.lenis body{height:auto}
 .footer a:hover{color:var(--lime);text-decoration:underline}
 .logo--foot img{height:96px;width:auto;display:block}
 .footer__brand{display:grid;gap:16px;max-width:380px}
-.footer__word{margin-top:48px;opacity:.07;user-select:none;pointer-events:none}
-.footer__word img{width:min(520px,80%);height:auto;display:block;margin-inline:auto}
 .footer__legal{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:.88rem}
 .footer .pending{background:transparent;border-color:#9CC3D6;color:#CFE0EA}
 .social{display:flex;gap:10px;flex-wrap:wrap}
@@ -963,7 +961,7 @@ dialog .btn{margin-top:18px}
           <li><svg class="i"><use href="#i-check"/></svg>Tratamiento según la plaga y el nivel de infestación</li>
           <li><svg class="i"><use href="#i-check"/></svg>Recomendaciones de prevención</li>
         </ul>
-        <div class="price" data-price="puntual">Precio por confirmar</div>
+        <div class="price" data-price="puntual">Cotización según tu caso</div>
         <a class="btn btn-green" data-wa data-wa-msg="Hola, quiero cotizar un servicio puntual de control de plagas." href="https://wa.me/56968317150" target="_blank" rel="noopener">Solicitar cotización</a>
       </article>
       <article class="card plan reveal" data-plan="mensual">
@@ -975,7 +973,7 @@ dialog .btn{margin-top:18px}
           <li><svg class="i"><use href="#i-check"/></svg>Seguimiento continuo del espacio</li>
           <li><svg class="i"><use href="#i-check"/></svg>Atención para hogares y empresas</li>
         </ul>
-        <div class="price" data-price="mensual">Precio por confirmar</div>
+        <div class="price" data-price="mensual">Cotización según tu caso</div>
         <a class="btn btn-green" data-wa data-wa-msg="Hola, quiero cotizar un plan mensual de control de plagas." href="https://wa.me/56968317150" target="_blank" rel="noopener">Solicitar cotización</a>
       </article>
       <article class="card plan reveal" data-plan="trimestral">
@@ -987,7 +985,7 @@ dialog .btn{margin-top:18px}
           <li><svg class="i"><use href="#i-check"/></svg>Control preventivo periódico</li>
           <li><svg class="i"><use href="#i-check"/></svg>Atención para hogares y empresas</li>
         </ul>
-        <div class="price" data-price="trimestral">Precio por confirmar</div>
+        <div class="price" data-price="trimestral">Cotización según tu caso</div>
         <a class="btn btn-green" data-wa data-wa-msg="Hola, quiero cotizar un plan trimestral de control de plagas." href="https://wa.me/56968317150" target="_blank" rel="noopener">Solicitar cotización</a>
       </article>
     </div>
@@ -1019,7 +1017,6 @@ dialog .btn{margin-top:18px}
       <h3 id="facts-title">Datos de la empresa</h3>
       <dl style="margin:0">
         <div class="fact"><dt>Razón social</dt><dd>CAPEST SpA (Control Animal Pest SpA)</dd></div>
-        <div class="fact"><dt>Resolución sanitaria</dt><dd data-var="resolution"></dd></div>
         <div class="fact"><dt>Respaldo</dt><dd data-var="certifications"></dd></div>
         <div class="fact"><dt>Años de experiencia</dt><dd data-var="experience"></dd></div>
         <div class="fact"><dt>Cobertura geográfica</dt><dd data-var="coverage"></dd></div>
@@ -1200,10 +1197,8 @@ dialog .btn{margin-top:18px}
         <li>WhatsApp: <a href="https://wa.me/56968317150" data-wa data-wa-msg="Hola, necesito información sobre un servicio de control de plagas." target="_blank" rel="noopener">+56 9 6831 7150</a></li>
         <li>Correo: <span data-var="email"></span></li>
         <li>Dirección: <span data-var="address"></span></li>
-        <li>Horarios: <span data-var="hours"></span></li>
-        <li>Resolución sanitaria: <span data-var="resolution"></span></li></ul></div>
+        <li>Horarios: <span data-var="hours"></span></li></ul></div>
     </div>
-    <div class="footer__word" aria-hidden="true"><img src="assets/logo-capest-blanco.webp" alt="" width="640" height="640" loading="lazy"></div>
     <div class="footer__legal">
       <span>© <span id="year"></span> CAPEST SpA · Control Animal Pest SpA. Todos los derechos reservados.</span>
       <span><a href="#privacidad" data-dialog="dlg-privacidad">Política de privacidad</a> · <a href="#terminos" data-dialog="dlg-terminos">Términos del servicio</a></span>
@@ -1222,7 +1217,7 @@ dialog .btn{margin-top:18px}
 
 <script>
 /* ========= CONFIGURACIÓN EDITABLE =========
-   Todo valor vacío ("") se muestra como "Por confirmar" y no se inventa nada. Completar solo con datos confirmados por CAPEST. */
+   Todo valor vacío ("") oculta su fila en la web; no se inventa nada. Completar solo con datos confirmados por CAPEST. */
 var CAPEST_CONFIG = {
   whatsapp: "56968317150",
   phoneDisplay: "+56 9 6831 7150",
@@ -1235,7 +1230,7 @@ var CAPEST_CONFIG = {
   resolution: "",          // número de resolución sanitaria
   certifications: "Autorización del SAG para control de aves · Afiliación a una mutualidad",
   experience: "10 años",
-  guarantees: "",
+  guarantees: "Servicio con garantía",
   prices: { puntual: "", mensual: "", trimestral: "" },
   recommendedPlan: "",     // "puntual" | "mensual" | "trimestral" cuando CAPEST lo defina
   social: [],              // [{ label: "Instagram", url: "https://..." }] solo redes reales
@@ -1267,14 +1262,14 @@ var CAPEST_CONFIG = {
   /* Variables editables */
   d.querySelectorAll('[data-var]').forEach(function(el){
     var v = C[el.getAttribute('data-var')];
-    if(v){ el.textContent = v; } else { el.textContent=''; el.appendChild(pendingEl()); }
+    if(v){ el.textContent = v; } else { var box=el.closest('li,.fact'); if(box) box.hidden=true; else el.hidden=true; }
     if(el.getAttribute('data-var')==='email' && v){ el.innerHTML='<a href="mailto:'+esc(v)+'">'+esc(v)+'</a>'; }
   });
   d.querySelectorAll('[data-var-ans]').forEach(function(el){
     var v = C.faq[el.getAttribute('data-var-ans')];
     if(v){ el.textContent=v; } else { el.appendChild(pendingEl()); el.appendChild(d.createTextNode(' CAPEST debe confirmar esta respuesta antes de publicar.')); }
   });
-  d.querySelectorAll('[data-price]').forEach(function(el){ var v=C.prices[el.getAttribute('data-price')]; el.textContent = v || 'Precio por confirmar'; });
+  d.querySelectorAll('[data-price]').forEach(function(el){ var v=C.prices[el.getAttribute('data-price')]; el.textContent = v || 'Cotización según tu caso'; });
   if(C.recommendedPlan){
     var rec = d.querySelector('[data-plan="'+C.recommendedPlan+'"]');
     if(rec){ rec.classList.add('plan--rec'); var t=d.createElement('span'); t.className='tag'; t.textContent='Recomendado'; rec.insertBefore(t,rec.firstChild); }
@@ -1607,7 +1602,6 @@ var CAPEST_CONFIG = {
   /* CTA y footer */
   gsap.fromTo('.cta__window',{clipPath:'inset(9% 5% 9% 5% round 36px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'#cta',start:'top 85%',end:'top 15%',scrub:true}});
   gsap.fromTo('.cta__img',{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:'#cta',start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.fromTo('.footer__word',{yPercent:30,opacity:0},{yPercent:0,opacity:.07,ease:'none',scrollTrigger:{trigger:'.footer',start:'top 90%',end:'bottom bottom',scrub:true}});
   window.addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
 </script>
