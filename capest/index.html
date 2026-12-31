@@ -597,6 +597,13 @@ dialog{border:0;border-radius:var(--r);padding:28px;max-width:560px;width:calc(1
 dialog::backdrop{background:rgba(7,59,90,.55)}
 dialog h2{font-size:1.5rem;margin-bottom:12px}
 dialog .btn{margin-top:18px}
+dialog.legal{max-width:680px;max-height:85vh;overflow:auto;overscroll-behavior:contain;font-size:.95rem}
+dialog.legal h3{font-size:1.02rem;margin:18px 0 6px}
+dialog.legal a{color:var(--green-d)}
+.credit{margin-top:18px;display:flex;justify-content:center}
+.footer .credit a{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;opacity:.8;min-height:44px}
+.footer .credit a:hover{opacity:1;text-decoration:none}
+.credit svg{width:34px;height:auto;fill:currentColor}
 
 /* Aparición suave */
 .js-anim .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
@@ -1108,7 +1115,7 @@ dialog .btn{margin-top:18px}
           </details>
           <div class="hp" aria-hidden="true"><label for="f-web">No completar este campo</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="full" style="display:grid;gap:12px">
-            <button class="btn btn-green btn-block" type="submit">Enviar solicitud</button>
+            <button class="btn btn-green btn-block" type="submit">Enviar por WhatsApp</button>
             <div class="form__status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
           </div>
         </form>
@@ -1203,6 +1210,7 @@ dialog .btn{margin-top:18px}
       <span>© <span id="year"></span> CAPEST SpA · Control Animal Pest SpA. Todos los derechos reservados.</span>
       <span><a href="#privacidad" data-dialog="dlg-privacidad">Política de privacidad</a> · <a href="#terminos" data-dialog="dlg-terminos">Términos del servicio</a></span>
     </div>
+    <div class="credit"><a href="https://alexanderestrada.com/" target="_blank" rel="noopener" aria-label="Desarrollo y diseño: Alexander Estrada">Desarrollo y diseño <svg viewBox="10 32 80 36" aria-hidden="true"><path fill-rule="evenodd" d="M12 66L36 34H44L68 66ZM26 66L40 47L54 66ZM33 66L40 56.5L47 66Z M50 34H88L85 42H56Z M59.4 46.5H88L85 53.5H64.6Z M68 58H88L85 66H74Z"/></svg></a></div>
   </div>
 </footer>
 
@@ -1212,8 +1220,46 @@ dialog .btn{margin-top:18px}
   <a class="btn btn-lime btn-sm" data-wa data-wa-msg="Hola, necesito información sobre un servicio de control de plagas." href="https://wa.me/56968317150" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
 </div>
 
-<dialog id="dlg-privacidad" aria-labelledby="t-priv"><h2 id="t-priv">Política de privacidad</h2><p class="pending">Contenido pendiente: CAPEST debe entregar su política de privacidad (tratamiento de datos personales, Ley 19.628 / Ley 21.719) antes de publicar.</p><button class="btn btn-green btn-sm" data-close>Cerrar</button></dialog>
-<dialog id="dlg-terminos" aria-labelledby="t-term"><h2 id="t-term">Términos del servicio</h2><p class="pending">Contenido pendiente: CAPEST debe entregar sus términos y condiciones del servicio antes de publicar.</p><button class="btn btn-green btn-sm" data-close>Cerrar</button></dialog>
+<dialog id="dlg-privacidad" class="legal" aria-labelledby="t-priv" data-lenis-prevent><h2 id="t-priv">Política de privacidad</h2>
+<p><small>Última actualización: diciembre de 2026.</small></p>
+<h3>1. Responsable</h3>
+<p>CAPEST SpA (Control Animal Pest SpA), Santiago, Región Metropolitana, Chile. Contacto: <a href="mailto:pbravo.capest@gmail.com">pbravo.capest@gmail.com</a> y +56 9 6831 7150.</p>
+<h3>2. Qué datos pedimos</h3>
+<p>Nombre, teléfono, comuna y tipo de plaga. De forma opcional: correo, tipo de propiedad, frecuencia del servicio y tu mensaje, además de lo que decidas enviarnos por WhatsApp, correo o teléfono.</p>
+<h3>3. Cómo se envían</h3>
+<p>El formulario no guarda tus datos en este sitio web. Prepara un mensaje de WhatsApp que tú revisas y envías. WhatsApp es un servicio de Meta y trata la información según sus propias políticas.</p>
+<h3>4. Para qué los usamos</h3>
+<p>Para responder tu consulta, cotizar, coordinar visitas, prestar el servicio y hacer su seguimiento, y para cumplir obligaciones legales. Al escribirnos consientes este uso. No vendemos tus datos ni te enviamos publicidad sin tu autorización.</p>
+<h3>5. Con quién se comparten</h3>
+<p>Solo con proveedores que permiten operar el sitio y la comunicación (alojamiento web, WhatsApp, correo electrónico) o cuando la ley lo exija. El sitio carga tipografías y bibliotecas desde Google Fonts y jsDelivr, que pueden recibir datos técnicos como tu dirección IP. Algunos proveedores pueden tratar datos fuera de Chile.</p>
+<h3>6. Cookies</h3>
+<p>Este sitio no usa cookies publicitarias ni herramientas de analítica. Si se incorporan, esta política se actualizará.</p>
+<h3>7. Conservación y seguridad</h3>
+<p>Conservamos los datos solo el tiempo necesario para atender tu solicitud, prestar el servicio y cumplir la ley, y aplicamos medidas razonables para protegerlos.</p>
+<h3>8. Tus derechos</h3>
+<p>Puedes pedir acceso, rectificación, supresión, oposición y, cuando corresponda, portabilidad de tus datos, o retirar tu consentimiento, escribiendo a <a href="mailto:pbravo.capest@gmail.com">pbravo.capest@gmail.com</a>. Estos derechos se rigen por la Ley N° 19.628 sobre protección de la vida privada y sus modificaciones, incluida la Ley N° 21.719, y puedes reclamar ante la autoridad competente.</p>
+<h3>9. Cambios</h3>
+<p>Podemos actualizar esta política. La versión vigente es la publicada en este sitio.</p>
+<button class="btn btn-green btn-sm" data-close>Cerrar</button></dialog>
+<dialog id="dlg-terminos" class="legal" aria-labelledby="t-term" data-lenis-prevent><h2 id="t-term">Términos del servicio</h2>
+<p><small>Última actualización: diciembre de 2026.</small></p>
+<h3>1. Quiénes somos</h3>
+<p>Este sitio pertenece a CAPEST SpA (Control Animal Pest SpA), empresa de control de plagas, desratización y sanitización en Santiago y la Región Metropolitana.</p>
+<h3>2. Uso del sitio</h3>
+<p>La información del sitio es general y referencial. No reemplaza la evaluación del lugar. Las imágenes son ilustrativas.</p>
+<h3>3. Cotización y contratación</h3>
+<p>Enviar el formulario o escribir por WhatsApp no constituye una contratación. El precio, el alcance, la fecha y la forma de pago se definen en la cotización que aceptes.</p>
+<h3>4. Condiciones para la aplicación</h3>
+<p>Durante la aplicación no debe haber personas ni mascotas en las áreas tratadas; los animales deben permanecer en una habitación cerrada y aislada. El reingreso es al menos 2 horas después de finalizada y con los pisos secos. Se recomienda no trapear ni lavar los pisos durante 2 días y evitar la aplicación sobre frutos comestibles. El técnico puede entregar indicaciones adicionales según el caso, que debes seguir.</p>
+<h3>5. Garantía y resultados</h3>
+<p>El servicio cuenta con garantía. Sus condiciones, plazo y alcance se informan por escrito al cotizar, antes de contratar. Los resultados dependen del tipo de plaga, el nivel de infestación, las condiciones del lugar y el cumplimiento de las recomendaciones.</p>
+<h3>6. Propiedad intelectual</h3>
+<p>Los textos, la marca y el logotipo de CAPEST no pueden reproducirse sin autorización.</p>
+<h3>7. Derechos del consumidor y ley aplicable</h3>
+<p>Nada en estos términos limita los derechos que te otorga la Ley N° 19.496 sobre protección de los derechos de los consumidores. Se aplica la legislación chilena.</p>
+<h3>8. Contacto</h3>
+<p><a href="mailto:pbravo.capest@gmail.com">pbravo.capest@gmail.com</a> · +56 9 6831 7150.</p>
+<button class="btn btn-green btn-sm" data-close>Cerrar</button></dialog>
 
 <script>
 /* ========= CONFIGURACIÓN EDITABLE =========
@@ -1341,7 +1387,15 @@ var CAPEST_CONFIG = {
   form.addEventListener('input',function(e){ var f=e.target.closest('[data-f]'); if(f && f.classList.contains('has-err')) { f.classList.remove('has-err'); e.target.setAttribute('aria-invalid','false'); } });
   function payload(){ var v=form.elements; return { name:v.name.value.trim(), phone:v.phone.value.trim(), email:v.email.value.trim(), propertyType:v.propertyType.value||'otro', pestType:v.pestType.value, commune:v.commune.value.trim(), serviceFrequency:v.serviceFrequency.value, message:v.message.value.trim(), source:'website' }; }
   function showStatus(kind,html){ status.className='form__status '+kind; status.innerHTML=html; status.focus(); }
-  function waMsg(p){ return 'Hola, necesito información sobre un servicio de control de plagas. Mi nombre es '+p.name+', estoy en '+p.commune+' y el problema que tengo es '+p.pestType+'.'; }
+  function waMsg(p){
+    var v=form.elements, sel=function(n){ var e=v[n]; return e.selectedIndex>=0 ? e.options[e.selectedIndex].text : ''; };
+    var l=['Hola, necesito información sobre un servicio de control de plagas.','Nombre: '+p.name,'Teléfono: '+p.phone,'Comuna: '+p.commune,'Plaga: '+p.pestType];
+    if(v.propertyType.value) l.push('Propiedad: '+sel('propertyType'));
+    l.push('Frecuencia: '+sel('serviceFrequency'));
+    if(p.email) l.push('Correo: '+p.email);
+    if(p.message) l.push('Mensaje: '+p.message);
+    return l.join('\n');
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(form.elements.website.value) return;                 // honeypot
@@ -1354,7 +1408,8 @@ var CAPEST_CONFIG = {
         .then(function(r){ if(!r.ok) throw new Error(r.status); showStatus('ok','<span>'+esc(form.getAttribute('data-msg-ok'))+'</span><div>'+wa+'</div>'); form.reset(); t0=Date.now(); })
         .catch(function(){ showStatus('bad',esc(form.getAttribute('data-msg-error'))+'<div style="margin-top:10px">'+wa+'</div>'); });
     } else {
-      showStatus('ok','<span>Tu solicitud está lista. Envíala por WhatsApp para recibir respuesta directa.</span><div>'+wa+'</div>');
+      var w=window.open(waLink(waMsg(p)),'_blank'); if(w) w.opener=null;
+      showStatus('ok','<span>Se abrió WhatsApp con tu solicitud. Presiona enviar para que la recibamos. Si no se abrió, usa este botón.</span><div>'+wa+'</div>');
     }
   });
 })();
