@@ -17,7 +17,7 @@ Repositorio `plantillaweb`, rama `claude/quirky-gates-dsghkk`, carpeta `capest/`
 
 ## Antes de conectar el dominio definitivo
 - Quitar la línea `X-Robots-Tag` de `nginx.conf` (hoy impide que Google indexe el dominio temporal).
-- Reemplazar `dominio-por-confirmar.cl` en `index.html` (canonical, og:image, JSON-LD), `robots.txt` y `sitemap.xml`.
+- El dominio `capest.cl` ya está puesto en `index.html`, `robots.txt` y `sitemap.xml`. `nginx.conf` solo permite indexar `capest.cl`; no hay que borrar ninguna línea.
 - Completar `CAPEST_CONFIG` al final de `index.html` con los datos confirmados por CAPEST.
 - Conectar el formulario: crear un Webhook en n8n y pegar su URL en `webhookUrl`.
 - Activar HTTPS desde Easypanel (Let's Encrypt) al agregar el dominio.
